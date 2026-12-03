@@ -122,7 +122,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
     let html = '';
     if (!list.length){
       html += `<div class="card note">ยังไม่ประกาศผู้เข้ารอบหมวดนี้ ใส่หมายเลขผู้เข้ารอบที่เห็นบนเวทีได้<br><span class="en">Finalists for this category are not listed yet. Enter the contestant number shown on stage.</span>
-        <div class="manual" style="margin-top:10px"><input id="mno" inputmode="numeric" placeholder="หมายเลข / No."><button type="button" id="madd">เพิ่ม / Add</button></div></div>`;
+        <div class="manual" style="margin-top:10px"><input id="mno" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="หมายเลข เช่น M03 / No."><button type="button" id="madd">เพิ่ม / Add</button></div></div>`;
       const extra = Object.keys(Object.assign({}, mine, draft)).filter((k) => k.startsWith(cat + '|')).map((k) => k.split('|')[1]);
       html += [...new Set(extra)].map((no) => cardHTML(no, '')).join('');
     } else {
@@ -133,7 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px
   }
   function bind(){
     const madd = $('#madd');
-    if (madd) madd.onclick = () => { const v = ($('#mno').value || '').trim(); if (!/^[0-9A-Za-z-]{1,8}$/.test(v)) return; draft[cat + '|' + v] = draft[cat + '|' + v] || [0,0,0]; render(); };
+    if (madd) madd.onclick = () => { const v = ($('#mno').value || '').replace(/\s+/g, '').toUpperCase(); if (!/^[0-9A-Za-z-]{1,8}$/.test(v)) return; draft[cat + '|' + v] = draft[cat + '|' + v] || [0,0,0]; render(); };
     document.querySelectorAll('#list .card[data-key]').forEach((card) => {
       const key = card.dataset.key;
       card.querySelectorAll('.scale button').forEach((b) => b.onclick = () => {

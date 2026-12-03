@@ -42,7 +42,7 @@ async function finalists(env) {
   for (const row of r.results) if (out[row.cat]) out[row.cat].push({ no: row.no, name: row.name || '' });
   return out;
 }
-const cleanNo = (v) => String(v || '').trim().replace(/^#/, '').slice(0, 8);
+const cleanNo = (v) => String(v || '').trim().replace(/^#/, '').replace(/\s+/g, '').toUpperCase().slice(0, 8);
 const validNo = (v) => /^[0-9A-Za-z-]{1,8}$/.test(v);
 
 async function api(req, env, url) {

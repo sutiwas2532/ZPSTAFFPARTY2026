@@ -94,7 +94,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 28p
     $('#fin').innerHTML = d.cats.map((c) => {
       const txt = (d.finalists[c.id] || []).map((f) => f.name ? `${f.no}, ${f.name}` : f.no).join('\n');
       return `<div class="card"><h2>${esc(c.th)}${c.th!==c.en?` <span>${esc(c.en)}</span>`:''}</h2>
-        <p class="hint">บรรทัดละ 1 คน ใส่หมายเลขผู้สมัคร ตามด้วยจุลภาคและชื่อ เช่น <b>12, คุณแพม</b></p>
+        <p class="hint">บรรทัดละ 1 คน ใส่หมายเลขผู้สมัคร ตามด้วยจุลภาคและชื่อ เช่น <b>M03, คุณแพม</b> (หมายเลขจากชีตโต๊ะสมัคร M ชาย F หญิง L LGBTQ+ G กลุ่ม)</p>
         <textarea data-cat="${c.id}">${esc(txt)}</textarea>
         <div><button class="btn" type="button" data-save="${c.id}">บันทึกหมวดนี้</button><span class="msg" id="m_${c.id}"></span></div></div>`;
     }).join('');
