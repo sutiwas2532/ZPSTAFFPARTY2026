@@ -155,7 +155,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="ชื่อภาษาอังกฤษ หรือรหัสพนักงาน" aria-describedby="qhint">
       <button id="clear" type="button" aria-label="ล้างคำค้น" hidden>ล้าง</button>
     </div>
-    <div class="hint" id="qhint">พิมพ์ชื่อหรือนามสกุลบางส่วน เช่น <b>Jutharut</b> หรือรหัสพนักงาน เช่น <b>007866</b> พิมพ์เลขโต๊ะเพื่อดูว่าใครนั่งโต๊ะนั้นได้</div>
+    <div class="hint" id="qhint">ค้นหาด้วยชื่อหรือนามสกุลภาษาอังกฤษ เช่น <b>Jutharut</b> หรือรหัสพนักงาน เช่น <b>007866</b> หรือพิมพ์เลขโต๊ะเพื่อดูรายชื่อผู้นั่งโต๊ะนั้น</div>
     <ul id="results" aria-live="polite"></ul>
   </section>
 
@@ -175,7 +175,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
       </div>
     </div>
     <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 2000 960" role="img" aria-label="ผังโต๊ะ 120 โต๊ะ ใน QSNCC Ballroom 1–3 ตามผัง QSNCC 25 พ.ย. 2569 มองจากท้ายฮอลล์ เวทีอยู่ด้านบน 4 กลุ่มโต๊ะคั่นด้วยทางเดิน ทางเข้า 3 จุด ได้แก่ประตู Ballroom 3 และ Ballroom 2 จาก Foyer A ด้านหลัง และประตูด้านขวาจาก Foyer B"></svg></div>
-    <div class="maptip">มองจากท้ายฮอลล์ หันหน้าเข้าเวที ในแต่ละโต๊ะมีเลขโต๊ะและรหัสทีม ทางเข้ามี 3 จุด คือประตู Ballroom 3 และ Ballroom 2 จาก Foyer A ด้านหลังฮอลล์ และประตูด้านขวาจาก Foyer B ไลน์บุฟเฟต์อยู่ริมผนังซ้ายตลอดแนว และริมผนังขวาช่วงหน้ากับช่วงหลัง แตะโต๊ะเพื่อดูว่าใครนั่ง บนมือถือเลื่อนผังซ้ายขวาได้</div>
+    <div class="maptip">ผังแสดงมุมมองจากท้ายห้องหันหน้าเข้าเวที แต่ละโต๊ะระบุเลขโต๊ะและรหัสทีม ทางเข้ามี 3 จุด ได้แก่ ประตู Ballroom 3 และ Ballroom 2 จาก Foyer A ด้านหลังห้อง และประตูฝั่งขวาจาก Foyer B ไลน์บุฟเฟต์อยู่ริมผนังซ้ายตลอดแนว และริมผนังขวาช่วงหน้าและช่วงหลัง แตะที่โต๊ะเพื่อดูรายชื่อ บนมือถือเลื่อนผังซ้าย-ขวาได้</div>
     <div id="tpanel" hidden></div>
   </section>
 
@@ -185,8 +185,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
   </section>
 
   <footer class="narrow">
-    <span id="src">กำลังโหลดข้อมูลโต๊ะ</span> · ผังห้องตามผัง QSNCC ฉบับ 25 พ.ย. 2569 เพิ่มโต๊ะ 109–116 แถวที่ 8 ท้ายฮอลล์ (อัปเดต 3 ธ.ค. 2569)<br>
-    ถ้าไม่พบชื่อหรือโต๊ะไม่ตรง แจ้งเจ้าหน้าที่ลงทะเบียนหน้างาน
+    <span id="src">กำลังโหลดข้อมูล</span><br>
+    หากไม่พบชื่อหรือข้อมูลโต๊ะไม่ถูกต้อง กรุณาติดต่อเจ้าหน้าที่ ณ จุดลงทะเบียน
   </footer>
 </div>
 
@@ -315,7 +315,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
     [[10.55, 11.05], [11.45, 11.95], [12.3, 13.9], [14.3, 14.8], [15.25, 15.75]].forEach((s) => {
       el('rect', {class:'svc', x:cxf(s[0]), y:by0 + 14, width:cxf(s[1]) - cxf(s[0]), height:30, rx:4}, g0);
     });
-    txt(g0, {class:'lbl sm', x:cxf(13.1), y:by0 + 64, 'text-anchor':'middle'}, 'โต๊ะบริการด้านหลัง (ตามผัง QSNCC)');
+    txt(g0, {class:'lbl sm', x:cxf(13.1), y:by0 + 64, 'text-anchor':'middle'}, 'โต๊ะบริการด้านหลัง');
     // back wall to Foyer A: Ballroom 3 and 2 doors are the entrances, Ballroom 1 doors are not marked as entry
     const fy = HB + 8;
     el('rect', {class:'foyer', x:HL, y:fy, width:HR - HL, height:VBH - fy - 6, rx:6}, g0);
@@ -368,16 +368,16 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
     let big, note = '';
     if (p.s === 'NEW'){
       big = '<div class="tlabel">โต๊ะ</div><div class="tnum" style="font-size:clamp(30px,7vw,46px)">รอจัดโต๊ะ</div>';
-      note = 'ชื่อนี้ลงทะเบียนเพิ่มภายหลัง ยังไม่ได้ระบุโต๊ะ กรุณาติดต่อจุดลงทะเบียนหน้างาน';
+      note = 'อยู่ระหว่างจัดที่นั่ง กรุณาติดต่อเจ้าหน้าที่ ณ จุดลงทะเบียน';
     } else if (p.s === 'DIV'){
       big = '<div class="tlabel">โซนโต๊ะของทีม</div><div class="tnum" style="font-size:clamp(34px,8vw,52px)">' + esc(fmtTables(p.t)) + '</div>';
-      note = 'ทีม ' + esc(divName(p)) + ' นั่งรวมกัน ' + multi + ' โต๊ะ เลือกนั่งโต๊ะใดก็ได้ในโซนนี้';
+      note = 'ทีม ' + esc(divName(p)) + ' นั่งรวมกัน ' + multi + ' โต๊ะ สามารถเลือกนั่งโต๊ะใดก็ได้ในโซนนี้';
     } else if (p.s === 'LT'){
       big = '<div class="tlabel">โต๊ะ VIP</div><div class="tnum">' + esc(p.t.join(' / ')) + '</div>';
       note = 'โต๊ะ VIP แถวหน้ากลางตรงเวที สำหรับ Leadership Team';
     } else if (multi > 1){
       big = '<div class="tlabel">โต๊ะ</div><div class="tnum">' + p.t.map(esc).join(' <small>หรือ</small> ') + '</div>';
-      note = 'ทีมของคุณนั่งรวมกัน 2 โต๊ะติดกัน เลือกนั่งโต๊ะใดก็ได้';
+      note = 'ทีมของคุณนั่งรวมกัน 2 โต๊ะติดกัน สามารถเลือกนั่งโต๊ะใดก็ได้';
     } else {
       big = '<div class="tlabel">โต๊ะ</div><div class="tnum">' + esc(p.t[0]) + '</div>';
     }
@@ -457,8 +457,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
       b.addEventListener('click', () => { showPerson(p); $('#detail').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); });
       li.appendChild(b); ul.appendChild(li);
     });
-    if (!hits.length && !TB[tq]){ const li = document.createElement('li'); li.className = 'more'; li.textContent = 'ไม่พบชื่อหรือรหัสนี้ ลองพิมพ์นามสกุล หรือตรวจรหัสพนักงานอีกครั้ง'; ul.appendChild(li); }
-    if (hits.length > 30){ const li = document.createElement('li'); li.className = 'more'; li.textContent = 'พบ ' + hits.length + ' คน แสดง 30 คนแรก พิมพ์เพิ่มเพื่อให้แคบลง'; ul.appendChild(li); }
+    if (!hits.length && !TB[tq]){ const li = document.createElement('li'); li.className = 'more'; li.textContent = 'ไม่พบชื่อหรือรหัสพนักงานนี้ กรุณาค้นด้วยนามสกุล หรือตรวจสอบรหัสพนักงานอีกครั้ง'; ul.appendChild(li); }
+    if (hits.length > 30){ const li = document.createElement('li'); li.className = 'more'; li.textContent = 'พบ ' + hits.length + ' คน แสดง 30 รายชื่อแรก พิมพ์เพิ่มเพื่อจำกัดผลการค้นหา'; ul.appendChild(li); }
   }
 
   const SHEET_ID = '1qHzFXejXeJOCAynlZB8RtzFfrDTbYQAed39oJZl06X0';
@@ -550,15 +550,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
   }
   fetchSheet().then((raw) => {
     const at = Date.now(); writeCache(raw, at);
-    start(raw, 'ข้อมูลโต๊ะล่าสุดจากชีตหลังบ้าน โหลดเมื่อ ' + fmtAt(at));
+    start(raw, 'Update ' + fmtAt(at));
   }).catch(() => {
     const c = readCache(), b = backup();
     const pick = c && (!b || c.at > b.at) ? c : b;
     try {
       if (!pick) throw new Error('none');
-      start(pick.raw, (pick === c ? 'ข้อมูลโต๊ะจากการโหลดครั้งก่อน ' : 'ข้อมูลโต๊ะสำรอง ณ ') + fmtAt(pick.at));
+      start(pick.raw, 'Update ' + fmtAt(pick.at));
     } catch (e) {
-      $('#results').innerHTML = '<li class="more err">โหลดข้อมูลโต๊ะไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง</li>';
+      $('#results').innerHTML = '<li class="more err">ไม่สามารถโหลดข้อมูลได้ กรุณารีเฟรชหน้านี้อีกครั้ง</li>';
     }
   });
 })();
