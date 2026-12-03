@@ -1,5 +1,13 @@
 {
   "name": "2026staffpartyzuelligpharma",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public" }
+  "main": "src/index.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rockasone-costume-score",
+      "database_id": "92457635-07ca-490e-a28f-d67f8dd66997"
+    }
+  ]
 }

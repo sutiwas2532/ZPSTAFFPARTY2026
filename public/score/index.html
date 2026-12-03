@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Best Costume Awards · Scoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5FAF2;--surface:#FFFFFF;--ink:#17302F;--muted:#5B7672;--line:#CFE0D6;--teal:#204D4C;--green:#51A090;--mint:#E4F2E7;--on-teal:#F5FAF2;--warn:#A0522D;--pick:#204D4C;--body:'IBM Plex Sans Thai Looped',system-ui,sans-serif;--display:'DM Serif Display',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1B;--surface:#152826;--ink:#E4F2E7;--muted:#9DB8B1;--line:#284440;--teal:#7CC4B2;--green:#5FB39F;--mint:#1D3936;--on-teal:#0E1C1B;--warn:#E0A27A;--pick:#7CC4B2}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%}
+header{background:var(--teal);color:var(--on-teal);padding:18px 16px 16px}
+header .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;margin:4px 0 2px}
+header p{margin:0;font-size:14px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+label.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.en{color:var(--muted);font-weight:500;font-size:13px}
+select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 14px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.2}
+.tabs button small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.tabs button[aria-selected="true"] small{color:var(--on-teal);opacity:.85}
+.fin-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fin-no{font-family:var(--display);font-size:30px;line-height:1}
+.fin-name{font-size:14px;color:var(--muted)}
+.crit{margin:12px 0 4px}
+.crit .t{font-size:14px;font-weight:600}
+.crit .t .w{color:var(--muted);font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+.scale button{font:inherit;font-size:15px;font-weight:600;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.scale button[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--on-teal)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.total{font-size:14px;color:var(--muted)}
+.total b{font-size:22px;color:var(--ink)}
+.save{font:inherit;font-size:16px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--teal);color:var(--on-teal);cursor:pointer}
+.save:disabled{opacity:.45;cursor:default}
+.state{font-size:13px;margin-top:6px;min-height:18px}
+.state.ok{color:var(--green)}.state.err{color:var(--warn)}
+.note{font-size:14px;color:var(--muted);line-height:1.6}
+.manual{display:flex;gap:8px}
+.manual input{flex:1;font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.manual button{font:inherit;font-weight:600;padding:0 16px;border-radius:10px;border:1px solid var(--teal);background:var(--surface);color:var(--ink);cursor:pointer}
+.err-box{border-color:var(--warn)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">ROCK AS ONE Party · 4 Dec 2026</div>
+  <h1>Best Costume Awards</h1>
+  <p>ให้คะแนนประกวดการแต่งกาย · LT Scoring</p>
+</header>
+<main>
+  <div class="card" id="who">
+    <label class="lbl" for="judge">ชื่อกรรมการ <span class="en">Your name</span></label>
+    <select id="judge"><option value="">เลือกชื่อ / Select your name</option></select>
+  </div>
+  <div class="card note" id="howto">
+    ให้คะแนนแต่ละข้อ 1–10 แล้วกดบันทึก ระบบคิดคะแนนรวมเต็ม 100 ให้อัตโนมัติ แก้คะแนนแล้วกดบันทึกซ้ำได้<br>
+    <span class="en">Score each criterion 1–10 and tap Save. The total out of 100 is calculated for you. You can change a score and save again.</span>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="list"></div>
+</main>
+<footer id="foot">กำลังโหลด / Loading</footer>
+<script>
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const K = new URLSearchParams(location.search).get('k') || '';
+  const CRIT = [
+    { th: 'ตรงธีมและโทนสี ดำ ขาว เขียว', en: 'Theme and colours', w: '40%' },
+    { th: 'ความคิดสร้างสรรค์', en: 'Creativity', w: '30%' },
+    { th: 'การโชว์บนเวทีและเสียงเชียร์', en: 'Stage presence and cheers', w: '30%' },
+  ];
+  let CFG = null, cat = 'male', mine = {}, draft = {};
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const W = [4,3,3];
+  const tot = (s) => (s && s.every((x) => x)) ? s[0]*W[0] + s[1]*W[1] + s[2]*W[2] : null;
+
+  async function getJSON(u){ const r = await fetch(u, { cache: 'no-store' }); return r.json(); }
+
+  async function loadCfg(){
+    const d = await getJSON('/api/score/config?k=' + encodeURIComponent(K));
+    if (!d.ok) throw new Error(d.error || 'error');
+    CFG = d;
+  }
+  async function loadMine(){
+    mine = {};
+    const j = $('#judge').value; if (!j) return;
+    const d = await getJSON('/api/score/mine?k=' + encodeURIComponent(K) + '&judge=' + encodeURIComponent(j));
+    if (d.ok) for (const s of d.scores) mine[s.cat + '|' + s.no] = [s.s1, s.s2, s.s3];
+  }
+  function tabs(){
+    $('#tabs').innerHTML = CFG.cats.map((c) => `<button role="tab" data-cat="${c.id}" aria-selected="${c.id===cat}">${esc(c.th)}${c.th!==c.en?`<small>${esc(c.en)}</small>`:'<small>&nbsp;</small>'}</button>`).join('');
+    $('#tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { cat = b.dataset.cat; store.set('rao_cat', cat); tabs(); render(); });
+  }
+  function cardHTML(no, name){
+    const key = cat + '|' + no;
+    const cur = draft[key] || mine[key] || [0,0,0];
+    const t = tot(cur);
+    return `<div class="card" data-key="${esc(key)}" data-no="${esc(no)}">
+      <div class="fin-h"><div class="fin-no">No. ${esc(no)}</div><div class="fin-name">${esc(name||'')}</div></div>
+      ${CRIT.map((c,i) => `<div class="crit"><div class="t">${esc(c.th)} <span class="w">${c.w}</span><br><span class="en">${esc(c.en)}</span></div>
+        <div class="scale">${[1,2,3,4,5,6,7,8,9,10].map((v) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${cur[i]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+      <div class="foot"><div class="total">รวม / Total <b>${t===null?'–':t}</b> / 100</div><button class="save" type="button" ${t===null?'disabled':''}>บันทึก / Save</button></div>
+      <div class="state ${mine[key]?'ok':''}">${mine[key]?'บันทึกแล้ว / Saved':''}</div>
+    </div>`;
+  }
+  function render(){
+    if (!CFG) return;
+    const judge = $('#judge').value;
+    const list = CFG.finalists[cat] || [];
+    if (!judge){ $('#list').innerHTML = '<div class="card note">เลือกชื่อของคุณก่อน<br><span class="en">Please select your name first.</span></div>'; return; }
+    let html = '';
+    if (!list.length){
+      html += `<div class="card note">ยังไม่ประกาศผู้เข้ารอบหมวดนี้ ใส่หมายเลขผู้เข้ารอบที่เห็นบนเวทีได้<br><span class="en">Finalists for this category are not listed yet. Enter the contestant number shown on stage.</span>
+        <div class="manual" style="margin-top:10px"><input id="mno" inputmode="numeric" placeholder="หมายเลข / No."><button type="button" id="madd">เพิ่ม / Add</button></div></div>`;
+      const extra = Object.keys(Object.assign({}, mine, draft)).filter((k) => k.startsWith(cat + '|')).map((k) => k.split('|')[1]);
+      html += [...new Set(extra)].map((no) => cardHTML(no, '')).join('');
+    } else {
+      html += list.map((f) => cardHTML(f.no, f.name)).join('');
+    }
+    $('#list').innerHTML = html;
+    bind();
+  }
+  function bind(){
+    const madd = $('#madd');
+    if (madd) madd.onclick = () => { const v = ($('#mno').value || '').trim(); if (!/^[0-9A-Za-z-]{1,8}$/.test(v)) return; draft[cat + '|' + v] = draft[cat + '|' + v] || [0,0,0]; render(); };
+    document.querySelectorAll('#list .card[data-key]').forEach((card) => {
+      const key = card.dataset.key;
+      card.querySelectorAll('.scale button').forEach((b) => b.onclick = () => {
+        const cur = (draft[key] || mine[key] || [0,0,0]).slice();
+        cur[+b.dataset.i] = +b.dataset.v; draft[key] = cur;
+        card.querySelectorAll(`.scale button[data-i="${b.dataset.i}"]`).forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.v === +b.dataset.v)));
+        const t = tot(cur);
+        card.querySelector('.total b').textContent = t === null ? '–' : t;
+        card.querySelector('.save').disabled = t === null;
+        const st = card.querySelector('.state'); st.className = 'state'; st.textContent = 'ยังไม่บันทึก / Not saved yet';
+      });
+      card.querySelector('.save').onclick = async () => {
+        const s = draft[key] || mine[key]; if (!s || tot(s) === null) return;
+        const btn = card.querySelector('.save'), st = card.querySelector('.state');
+        btn.disabled = true; st.className = 'state'; st.textContent = 'กำลังบันทึก / Saving';
+        try {
+          const r = await fetch('/api/score/submit', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ k: K, judge: $('#judge').value, cat, no: card.dataset.no, s1: s[0], s2: s[1], s3: s[2] }) });
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error);
+          mine[key] = s.slice(); delete draft[key];
+          st.className = 'state ok'; st.textContent = 'บันทึกแล้ว รวม ' + d.total + ' คะแนน / Saved, total ' + d.total;
+        } catch (e) {
+          st.className = 'state err'; st.textContent = 'บันทึกไม่สำเร็จ ลองกดอีกครั้ง / Not saved, please try again';
+        }
+        btn.disabled = false;
+      };
+    });
+  }
+  async function refreshFinalists(){
+    try { const old = JSON.stringify(CFG.finalists); await loadCfg(); if (JSON.stringify(CFG.finalists) !== old) render(); } catch(e) {}
+  }
+  (async () => {
+    try {
+      await loadCfg();
+    } catch (e) {
+      $('#who').classList.add('err-box');
+      $('#who').innerHTML = '<div class="note">เปิดลิงก์นี้ไม่ได้ กรุณาสแกน QR จากป้ายของทีมงานอีกครั้ง<br><span class="en">This link is not valid. Please scan the QR code on the staff sign again.</span></div>';
+      $('#howto').remove(); $('#foot').textContent = ''; return;
+    }
+    $('#judge').insertAdjacentHTML('beforeend', CFG.judges.map((j) => `<option>${esc(j)}</option>`).join(''));
+    const saved = store.get('rao_judge'); if (saved && CFG.judges.includes(saved)) $('#judge').value = saved;
+    const sc = store.get('rao_cat'); if (sc && CFG.cats.some((c) => c.id === sc)) cat = sc;
+    $('#judge').onchange = async () => { store.set('rao_judge', $('#judge').value); draft = {}; await loadMine(); render(); };
+    await loadMine();
+    tabs(); render();
+    $('#foot').textContent = 'ROCK AS ONE Party · Zuellig Pharma (Thailand)';
+    setInterval(refreshFinalists, 20000);
+  })();
+})();
+</script>
+</body>
+</html>

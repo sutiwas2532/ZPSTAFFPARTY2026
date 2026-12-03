@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Best Costume Awards · Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5FAF2;--surface:#FFFFFF;--ink:#17302F;--muted:#5B7672;--line:#CFE0D6;--teal:#204D4C;--green:#51A090;--mint:#E4F2E7;--on-teal:#F5FAF2;--warn:#A0522D;--gold:#B8862B;--body:'IBM Plex Sans Thai Looped',system-ui,sans-serif;--display:'DM Serif Display',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1B;--surface:#152826;--ink:#E4F2E7;--muted:#9DB8B1;--line:#284440;--teal:#7CC4B2;--green:#5FB39F;--mint:#1D3936;--on-teal:#0E1C1B;--warn:#E0A27A;--gold:#E3B458}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+header{background:var(--teal);color:var(--on-teal);padding:16px}
+header h1{font-family:var(--display);font-weight:400;font-size:28px;margin:2px 0}
+header p{margin:0;font-size:14px;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:16px}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.card h2 span{font-weight:500;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.first td{font-weight:700}
+.rank{font-family:var(--display);font-size:20px}
+tr.first .rank{color:var(--gold)}
+.tie{font-size:12px;color:var(--warn)}
+.who{font-size:12px;color:var(--muted)}
+textarea{width:100%;min-height:96px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border-radius:10px;border:0;background:var(--teal);color:var(--on-teal);cursor:pointer;margin-top:8px}
+.msg{font-size:13px;margin-left:8px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <p>ROCK AS ONE Party · Best Costume Awards</p>
+  <h1>สรุปคะแนนประกวด</h1>
+  <p id="upd">กำลังโหลด</p>
+</header>
+<main>
+  <div class="seg"><button type="button" id="vRes" aria-pressed="true">ผลคะแนน</button><button type="button" id="vFin" aria-pressed="false">ตั้งผู้เข้ารอบ</button></div>
+  <section id="res" class="grid"></section>
+  <section id="fin" class="grid" hidden></section>
+</main>
+<footer>คะแนนรวมเต็ม 100 = ตรงธีม x4 + ความคิดสร้างสรรค์ x3 + การโชว์ x3 (ให้คะแนนข้อละ 1–10) · อันดับเรียงจากคะแนนเฉลี่ยของกรรมการที่ให้คะแนนแล้ว</footer>
+<script>
+(function(){
+  const $ = (s) => document.querySelector(s);
+  const A = new URLSearchParams(location.search).get('a') || '';
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const f1 = (x) => (x === null || x === undefined) ? '–' : (Math.round(x * 10) / 10).toFixed(1);
+  let CFG = null;
+  async function getJSON(u, opt){ const r = await fetch(u, Object.assign({ cache: 'no-store' }, opt || {})); return r.json(); }
+
+  async function results(){
+    const d = await getJSON('/api/score/results?a=' + encodeURIComponent(A));
+    if (!d.ok){ $('#upd').textContent = 'ลิงก์ไม่ถูกต้อง'; return; }
+    const nJ = d.judges.length;
+    $('#res').innerHTML = d.cats.map((c) => {
+      const rows = d.results[c.id] || [];
+      let rank = 0, prev = null, html = '';
+      rows.forEach((r, i) => {
+        if (r.avg !== prev) rank = i + 1; prev = r.avg;
+        const tie = r.avg !== null && rows.filter((x) => x.avg === r.avg).length > 1;
+        html += `<tr class="${rank===1 && r.avg!==null ? 'first' : ''}"><td class="rank">${r.avg===null?'–':rank}</td>
+          <td><b>No. ${esc(r.no)}</b>${r.name?`<div class="who">${esc(r.name)}</div>`:''}${tie?'<div class="tie">คะแนนเท่ากัน</div>':''}</td>
+          <td class="num"><b>${f1(r.avg)}</b></td><td class="num">${f1(r.a1)}</td><td class="num">${f1(r.a2)}</td><td class="num">${f1(r.a3)}</td>
+          <td class="num">${r.n}/${nJ}</td></tr>`;
+      });
+      if (!rows.length) html = '<tr><td colspan="7" class="who">ยังไม่มีคะแนน</td></tr>';
+      return `<div class="card"><h2>${esc(c.th)}${c.th!==c.en?` <span>${esc(c.en)}</span>`:''}</h2>
+        <table><thead><tr><th>อันดับ</th><th>ผู้เข้ารอบ</th><th class="num">เฉลี่ย /100</th><th class="num">ธีม</th><th class="num">สร้างสรรค์</th><th class="num">โชว์</th><th class="num">กรรมการ</th></tr></thead><tbody>${html}</tbody></table></div>`;
+    }).join('');
+    $('#upd').textContent = 'อัปเดต ' + new Date(d.at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' น. · รีเฟรชเองทุก 10 วินาที';
+  }
+
+  async function finForm(){
+    const d = await getJSON('/api/score/config?a=' + encodeURIComponent(A));
+    if (!d.ok) return;
+    CFG = d;
+    $('#fin').innerHTML = d.cats.map((c) => {
+      const txt = (d.finalists[c.id] || []).map((f) => f.name ? `${f.no}, ${f.name}` : f.no).join('\n');
+      return `<div class="card"><h2>${esc(c.th)}${c.th!==c.en?` <span>${esc(c.en)}</span>`:''}</h2>
+        <p class="hint">บรรทัดละ 1 คน ใส่หมายเลขผู้สมัคร ตามด้วยจุลภาคและชื่อ เช่น <b>12, คุณแพม</b></p>
+        <textarea data-cat="${c.id}">${esc(txt)}</textarea>
+        <div><button class="btn" type="button" data-save="${c.id}">บันทึกหมวดนี้</button><span class="msg" id="m_${c.id}"></span></div></div>`;
+    }).join('');
+    $('#fin').querySelectorAll('[data-save]').forEach((b) => b.onclick = async () => {
+      const cat = b.dataset.save;
+      const lines = $(`textarea[data-cat="${cat}"]`).value.split('\n').map((l) => l.trim()).filter(Boolean);
+      const items = lines.map((l) => { const i = l.indexOf(','); return i < 0 ? { no: l, name: '' } : { no: l.slice(0, i).trim(), name: l.slice(i + 1).trim() }; });
+      const r = await getJSON('/api/score/finalists', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a: A, cat, items }) });
+      $('#m_' + cat).textContent = r.ok ? `บันทึกแล้ว ${r.finalists.length} คน` : 'บันทึกไม่สำเร็จ';
+    });
+  }
+
+  $('#vRes').onclick = () => { $('#vRes').setAttribute('aria-pressed','true'); $('#vFin').setAttribute('aria-pressed','false'); $('#res').hidden = false; $('#fin').hidden = true; results(); };
+  $('#vFin').onclick = () => { $('#vFin').setAttribute('aria-pressed','true'); $('#vRes').setAttribute('aria-pressed','false'); $('#fin').hidden = false; $('#res').hidden = true; finForm(); };
+  results(); setInterval(() => { if (!$('#res').hidden) results(); }, 10000);
+})();
+</script>
+</body>
+</html>
