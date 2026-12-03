@@ -12,6 +12,7 @@
 :root{--bg:#F5FAF2;--surface:#FFFFFF;--ink:#17302F;--muted:#5B7672;--line:#CFE0D6;--teal:#204D4C;--green:#51A090;--mint:#E4F2E7;--on-teal:#F5FAF2;--warn:#A0522D;--gold:#B8862B;--body:'IBM Plex Sans Thai Looped',system-ui,sans-serif;--display:'DM Serif Display',Georgia,serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C1B;--surface:#152826;--ink:#E4F2E7;--muted:#9DB8B1;--line:#284440;--teal:#7CC4B2;--green:#5FB39F;--mint:#1D3936;--on-teal:#0E1C1B;--warn:#E0A27A;--gold:#E3B458}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
 header{background:var(--teal);color:var(--on-teal);padding:16px}
 header h1{font-family:var(--display);font-weight:400;font-size:28px;margin:2px 0}
@@ -77,6 +78,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 28p
           <td class="num">${r.n}/${nJ}</td></tr>`;
       });
       if (!rows.length) html = '<tr><td colspan="7" class="who">ยังไม่มีคะแนน</td></tr>';
+      const done = [...new Set(rows.flatMap((r) => r.judges || []))];
+      const missing = d.judges.filter((j) => !done.includes(j));
+      html += `<tr><td colspan="7" class="who">ส่งคะแนนแล้ว ${done.length} ท่าน${done.length && missing.length ? ' · ยังไม่ส่ง: ' + missing.map(esc).join(', ') : ''}</td></tr>`;
       return `<div class="card"><h2>${esc(c.th)}${c.th!==c.en?` <span>${esc(c.en)}</span>`:''}</h2>
         <table><thead><tr><th>อันดับ</th><th>ผู้เข้ารอบ</th><th class="num">เฉลี่ย /100</th><th class="num">ธีม</th><th class="num">สร้างสรรค์</th><th class="num">โชว์</th><th class="num">กรรมการ</th></tr></thead><tbody>${html}</tbody></table></div>`;
     }).join('');
